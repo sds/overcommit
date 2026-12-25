@@ -5,6 +5,8 @@
 * Support hooks that modify files and the index, preserving their changes while
   hiding/restoring unstaged edits without Git stash or hard resets
 * Retain a recovery patch when unstaged edits conflict with hook changes
+* Fix `post-merge` hooks seeing only the files of the last commit after a
+  fast-forward merge or pull of several commits
 
 ## 0.76.0
 
