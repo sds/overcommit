@@ -189,6 +189,24 @@ describe Overcommit::HookContext::PostMerge do
 
       it { should == [File.expand_path('some-file')] }
     end
+
+    context 'when the merge is a fast-forward of several commits' do
+      around do |example|
+        repo do
+          `git commit --allow-empty -m "Initial commit"`
+          `git checkout -b child > #{File::NULL} 2>&1`
+          touch('some-file')
+          `git add some-file`
+          `git commit -m "Branch commit"`
+          `git commit --allow-empty -m "Another branch commit"`
+          `git checkout master > #{File::NULL} 2>&1`
+          `git merge --ff-only child`
+          example.run
+        end
+      end
+
+      it { should == [File.expand_path('some-file')] }
+    end
   end
 
   describe '#modified_lines_in_file' do
@@ -244,6 +262,24 @@ describe Overcommit::HookContext::PostMerge do
           `git commit -m "Branch commit"`
           `git checkout master > #{File::NULL} 2>&1`
           `git merge --squash child`
+          example.run
+        end
+      end
+
+      it { should == Set.new(1..3) }
+    end
+
+    context 'when the merge is a fast-forward of several commits' do
+      around do |example|
+        repo do
+          `git commit --allow-empty -m "Initial commit"`
+          `git checkout -b child > #{File::NULL} 2>&1`
+          File.open(modified_file, 'w') { |f| (1..3).each { |i| f.write("#{i}\n") } }
+          `git add #{modified_file}`
+          `git commit -m "Branch commit"`
+          `git commit --allow-empty -m "Another branch commit"`
+          `git checkout master > #{File::NULL} 2>&1`
+          `git merge --ff-only child`
           example.run
         end
       end
