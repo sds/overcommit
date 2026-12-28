@@ -5,12 +5,12 @@ module Overcommit::HookContext
   # hooks.
   class PostMerge < Base
     attr_accessor :args
-    # Get a list of files that were added, copied, or modified in the merge
-    # commit. Renames and deletions are ignored, since there should be nothing
+    # Get a list of files that were added, copied, or modified by the merge.
+    # Renames and deletions are ignored, since there should be nothing
     # to check.
     def modified_files
       staged = squash?
-      refs = 'HEAD^ HEAD' if merge_commit?
+      refs = 'ORIG_HEAD HEAD' if merge_commit?
       @modified_files ||= Overcommit::GitRepo.modified_files(staged: staged, refs: refs)
     end
 
@@ -18,7 +18,7 @@ module Overcommit::HookContext
     # changed in a specified file.
     def modified_lines_in_file(file)
       staged = squash?
-      refs = 'HEAD^ HEAD' if merge_commit?
+      refs = 'ORIG_HEAD HEAD' if merge_commit?
       @modified_lines ||= {}
       @modified_lines[file] ||=
         Overcommit::GitRepo.extract_modified_lines(file, staged: staged, refs: refs)
