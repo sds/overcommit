@@ -7,6 +7,8 @@
 * Retain a recovery patch when unstaged edits conflict with hook changes
 * Fix `post-merge` hooks seeing only the files of the last commit after a
   fast-forward merge or pull of several commits
+* Fix `RuboCop` pre-commit hook hiding offenses or failing when RuboCop writes
+  notices about its configuration, such as the list of new cops, to standard error
 
 ## 0.76.0
 
