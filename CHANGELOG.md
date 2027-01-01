@@ -7,6 +7,8 @@
 * Retain a recovery patch when unstaged edits conflict with hook changes
 * Fix `post-merge` hooks seeing only the files of the last commit after a
   fast-forward merge or pull of several commits
+* Fix `CapitalizedSubject` and `TextWidth` warning about the `amend! ` prefix of
+  `git commit --fixup=amend:` and `--fixup=reword:`
 
 ## 0.76.0
 

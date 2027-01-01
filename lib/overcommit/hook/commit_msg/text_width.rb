@@ -59,7 +59,7 @@ module Overcommit::Hook::CommitMsg
     end
 
     def special_prefix_length(subject)
-      subject.match(/^(fixup|squash)! /) { |match| match[0].length } || 0
+      subject.match(/^(fixup|squash|amend)! /) { |match| match[0].length } || 0
     end
   end
 end
