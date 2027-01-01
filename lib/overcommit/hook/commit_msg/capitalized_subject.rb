@@ -19,7 +19,7 @@ module Overcommit::Hook::CommitMsg
     private
 
     def special_prefix?(subject)
-      subject =~ /^(fixup|squash)!/
+      subject =~ /^(fixup|squash|amend)!/
     end
   end
 end

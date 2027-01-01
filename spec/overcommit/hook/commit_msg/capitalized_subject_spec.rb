@@ -101,6 +101,16 @@ This was created by running git commit --squash=...
     it { should pass }
   end
 
+  context 'when subject starts with special "amend!" prefix' do
+    let(:commit_msg) { <<-MSG }
+amend! commit
+
+This was created by running git commit --fixup=amend:...
+    MSG
+
+    it { should pass }
+  end
+
   context 'when first line of commit message is an empty line' do
     let(:commit_msg) { <<-MSG }
 
