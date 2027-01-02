@@ -38,6 +38,21 @@ describe Overcommit::Hook::PreCommit::YamlSyntax do
     end
   end
 
+  it 'reports every file with a syntax error' do
+    subject.stub(:applicable_files).and_return(%w[bad1.yml good.yml bad2.yml])
+
+    directory do
+      File.write('bad1.yml', "key: [1, 2\n")
+      File.write('good.yml', "key: [1, 2]\n")
+      File.write('bad2.yml', "key: \"value\n")
+
+      messages = subject.run
+      expect(messages.map(&:type)).to eq([:error, :error])
+      expect(messages.map(&:file)).to eq(%w[bad1.yml bad2.yml])
+      expect(messages.map(&:content)).to match([/bad1\.yml.*line 1/, /bad2\.yml.*line/])
+    end
+  end
+
   it 'continues to reject arbitrary Ruby objects' do
     directory do
       File.write(staged_file, "--- !ruby/object:Object {}\n")
