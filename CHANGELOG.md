@@ -7,6 +7,8 @@
 * Retain a recovery patch when unstaged edits conflict with hook changes
 * Fix `post-merge` hooks seeing only the files of the last commit after a
   fast-forward merge or pull of several commits
+* Fix `YamlSyntax` crashing on the first file with a syntax error instead of
+  reporting every file with one
 
 ## 0.76.0
 

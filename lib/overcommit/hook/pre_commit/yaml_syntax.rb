@@ -14,6 +14,8 @@ module Overcommit::Hook::PreCommit
         rescue ArgumentError, Psych::SyntaxError => e
           messages << Overcommit::Hook::Message.new(:error, file, nil, e.message)
         end
+      rescue Psych::SyntaxError => e
+        messages << Overcommit::Hook::Message.new(:error, file, nil, e.message)
       rescue Psych::DisallowedClass => e
         messages << error_message(file, e)
       end
